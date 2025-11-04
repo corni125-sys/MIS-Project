@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Career — Matthew Corniea</title>
+    <style>
+      :root{
+        --bg1: #ffffff;
+        --bg2: #f8fafc;
+        --accent: #2563eb;
+        --text: #1e293b;
+        --card: #ffffff;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+      body{
+        display:grid;
+        place-items:center;
+        background:
+          linear-gradient(135deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(225deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(315deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(135deg,var(--bg1),var(--bg2));
+        background-size: 80px 80px;
+        color:var(--text);
+        padding: 2rem;
+      }
+      .card{
+        background:var(--card);
+        padding:2.25rem 2.5rem;
+        border-radius:12px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.08);
+        max-width:800px;
+        width:90%;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      h1{
+        font-size:clamp(1.5rem,3.5vw,2.75rem);
+        margin:0 0 1rem;
+        color:var(--text);
+        text-align: center;
+      }
+      .nav {
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+      .nav a {
+        color: var(--accent);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        background: rgba(37,99,235,0.04);
+        border-radius: 8px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+      .nav a:hover {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      }
+      .content-sections {
+        margin-top: 2rem;
+      }
+      .content-sections section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(37,99,235,0.04);
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+      }
+      .content-sections section:hover {
+        background: rgba(37,99,235,0.06);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37,99,235,0.08);
+      }
+      .content-sections h2 {
+        margin: 0 0 1rem;
+        color: var(--accent);
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .content-sections p {
+        margin: 0 0 1rem;
+        line-height: 1.6;
+        color: var(--text);
+        opacity: 0.9;
+      }
+      .content-sections p:last-child {
+        margin-bottom: 0;
+      }
+      .company-info {
+        background: rgba(37,99,235,0.08);
+        padding: 1rem;
+        border-radius: 8px;
+        margin: 1rem 0;
+        border-left: 4px solid var(--accent);
+      }
+      .company-info h3 {
+        margin: 0 0 0.5rem;
+        color: var(--accent);
+        font-size: 1.2rem;
+      }
+      .company-info p {
+        margin: 0.25rem 0;
+        font-size: 0.9rem;
+      }
+      .company-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .company-link:hover {
+        text-decoration: underline;
+      }
+      .main-nav {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(37,99,235,0.1);
+      }
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-link {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(37,99,235,0.04);
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 8px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .nav-link:hover {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      }
+      .nav-link:active {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+      </nav>
+      
+      <h1>Career</h1>
+      
+      <div class="content-sections">
+        <section>
+          <h2>💼 Current Career</h2>
+          <p>I am currently working with the RSOP group in Duluth. I am an intramural ref and field manager for recreational sports.</p>
+        </section>
+
+        <section>
+          <h2>🎯 Career Interests</h2>
+          <div class="company-info">
+            <h3>Schlenner Wenner & Co.</h3>
+            <p><strong>Website:</strong> <a href="https://www.swco.cpa/" class="company-link" target="_blank">www.swco.cpa</a></p>
+            <p><strong>Phone:</strong> 673-295-5070</p>
+            <p><strong>Address:</strong> 114 W. 3rd St. Monticello, MN 55362</p>
+          </div>
+          <p>I am very interested in working with Schlenner Wenner & Co. because they were a very fun group of people. The only problem is the locations aren't very convenient for me. They said they were a very loyal company hiring almost all of their interns after their internship ends.</p>
+        </section>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="hobbies.html" class="nav-link">Hobbies</a></li>
+          <li><a href="discover.html" class="nav-link">Discover</a></li>
+          <li><a href="resume.html" class="nav-link">Resume</a></li>
+          <li><a href="career.html" class="nav-link">Career</a></li>
+          <li><a href="game.html" class="nav-link">Game</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

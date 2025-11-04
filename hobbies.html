@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hobbies & Interests — Matthew Corniea</title>
+    <style>
+      :root{
+        --bg1: #ffffff;
+        --bg2: #f8fafc;
+        --accent: #2563eb;
+        --text: #1e293b;
+        --card: #ffffff;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+      body{
+        display:grid;
+        place-items:center;
+        background:
+          linear-gradient(135deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(225deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(315deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(135deg,var(--bg1),var(--bg2));
+        background-size: 80px 80px;
+        color:var(--text);
+        padding: 2rem;
+      }
+      .card{
+        background:var(--card);
+        padding:2.25rem 2.5rem;
+        border-radius:12px;
+        box-shadow:0 8px 30px rgba(0,0,0,0.08);
+        max-width:800px;
+        width:90%;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      h1{
+        font-size:clamp(1.5rem,3.5vw,2.75rem);
+        margin:0 0 1rem;
+        color:var(--text);
+        text-align: center;
+      }
+      .nav {
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+      .nav a {
+        color: var(--accent);
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        background: rgba(37,99,235,0.04);
+        border-radius: 8px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+        font-weight: 500;
+      }
+      .nav a:hover {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      }
+      .content-sections {
+        margin-top: 2rem;
+      }
+      .content-sections section {
+        margin-bottom: 2rem;
+        padding: 1.5rem;
+        background: rgba(37,99,235,0.04);
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+      }
+      .content-sections section:hover {
+        background: rgba(37,99,235,0.06);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(37,99,235,0.08);
+      }
+      .content-sections h2 {
+        margin: 0 0 1rem;
+        color: var(--accent);
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .content-sections p {
+        margin: 0 0 1rem;
+        line-height: 1.6;
+        color: var(--text);
+        opacity: 0.9;
+      }
+      .content-sections p:last-child {
+        margin-bottom: 0;
+      }
+      .main-nav {
+        margin-top: 2rem;
+        padding-top: 2rem;
+        border-top: 1px solid rgba(37,99,235,0.1);
+      }
+      .nav-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-link {
+        display: inline-block;
+        padding: 0.5rem 1rem;
+        background: rgba(37,99,235,0.04);
+        color: var(--text);
+        text-decoration: none;
+        border-radius: 8px;
+        border: 1px solid rgba(37,99,235,0.1);
+        transition: all 0.2s;
+        font-size: 0.9rem;
+        font-weight: 500;
+      }
+      .nav-link:hover {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      }
+      .nav-link:active {
+        transform: translateY(0);
+      }
+      .hobby-image {
+        width: 100%;
+        max-width: 400px;
+        height: 250px;
+        background: rgba(37,99,235,0.08);
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        color: var(--accent);
+        transition: all 0.2s;
+        overflow: hidden;
+        margin: 1rem auto;
+      }
+      .hobby-image:hover {
+        background: rgba(37,99,235,0.12);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(37,99,235,0.08);
+      }
+      .hobby-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+      </nav>
+      
+      <h1>Hobbies & Interests</h1>
+      
+      <div class="hobby-image">
+        🏃‍♂️
+        <!-- Replace with: <img src="images/hobbies.jpg" alt="My Hobbies"> -->
+      </div>
+      
+      <div class="content-sections">
+        <section>
+          <h2>🏐 Intramural Sports</h2>
+          <p>I play volleyball, Flag football, and basketball with the UMD RSOP program. I love to play volleyball because I am on a team with my good friends and we are pretty good at it. We have 5 players when most teams have 6 so we are shorthanded most of the time.</p>
+          
+          <p>Intramural Flag Football is my favorite as I used to play in high school. We are undefeated on the year right now. We play 7v7. It is very competitive and even though it is Flag football it gets a little bit physical anyway.</p>
+          
+          <p>Last but not least I play basketball. This is the most intense sport I play for the intramural program. It is 5v5. I play with one of my best friends from home and some of his friends from up here in Duluth. I have never played basketball before I joined this program so it is very fun to learn something new.</p>
+        </section>
+
+        <section>
+          <h2>🥾 Hiking</h2>
+          <p>I love to hike, the environment up in Duluth is so amazing and the trails are so fun to explore. My favorite place of all time to hike has to be Glacier National Park in Montana. When it comes to trails up in northern Minnesota, my favorite is Bean Bear Lake. Hiking is a fun thing to do that gets you outside and you get to see beautiful views.</p>
+        </section>
+
+        <section>
+          <h2>🚗 Road Trips</h2>
+          <p>I have done three road trips in my life, two very recent and one a long time ago. I come from a large family of 12 so we didn't travel very often and definitely not by plane so we had to resort to road trips.</p>
+          
+          <p>My first road trip was when I was a little kid. At age 5 we went to my aunt's wedding in Colorado. Driving through all of the mountains was something I will never forget.</p>
+          
+          <p>My second trip was my longest lasting 2 weeks during the summer after my junior year of high school we drove to California stopping in every state in between.</p>
+          
+          <p>The most recent road trip I did was right before starting my first year of college with my hometown friends. We went to Montana and Wyoming to backpack to the top of a few mountains.</p>
+        </section>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="main-nav">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="profile.html" class="nav-link">Profile</a></li>
+          <li><a href="hobbies.html" class="nav-link">Hobbies</a></li>
+          <li><a href="discover.html" class="nav-link">Discover</a></li>
+          <li><a href="resume.html" class="nav-link">Resume</a></li>
+          <li><a href="career.html" class="nav-link">Career</a></li>
+          <li><a href="game.html" class="nav-link">Game</a></li>
+        </ul>
+      </nav>
+    </main>
+  </body>
+</html>

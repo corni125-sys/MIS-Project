@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business Suit Clicker - Enhanced</title>
+    <style>
+      :root{
+        --bg1: #ffffff;
+        --bg2: #f8fafc;
+        --accent: #2563eb;
+        --text: #1e293b;
+        --card: #ffffff;
+        --success: #16a34a;
+        --warning: #ea580c;
+        --shadow: rgba(0,0,0,0.1);
+      }
+      html,body{
+        height:100%;
+        margin:0;
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      }
+      body{
+        background:
+          linear-gradient(135deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(225deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(315deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(135deg,var(--bg1),var(--bg2));
+        background-size: 80px 80px;
+        color:var(--text);
+        padding: 2rem;
+      }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .nav {
+        margin-bottom: 2rem;
+      }
+      .nav a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .game-area {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px var(--shadow);
+        border: 1px solid rgba(37,99,235,0.1);
+        margin-bottom: 2rem;
+      }
+      .click-area {
+        width: 220px;
+        height: 220px;
+        margin: 2rem auto;
+        cursor: pointer;
+        transition: all 0.1s;
+        user-select: none;
+        font-size: 5rem;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #2563eb, #1d4ed8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 25px rgba(37,99,235,0.3);
+        position: relative;
+        overflow: hidden;
+      }
+      .click-area:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 35px rgba(37,99,235,0.4);
+      }
+      .click-area:active {
+        transform: scale(0.95);
+      }
+      .click-area::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        transition: left 0.5s;
+      }
+      .click-area:hover::before {
+        left: 100%;
+      }
+      .money-display {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: var(--accent);
+        margin: 1rem 0;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+      }
+      .shop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .shop-item {
+        background: rgba(37,99,235,0.04);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+        cursor: pointer;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .shop-item:hover:not(.locked) {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 25px rgba(37,99,235,0.15);
+      }
+      .shop-item.locked {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .item-emoji {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .item-name {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+      }
+      .item-price {
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 1rem;
+      }
+      .outfit-preview {
+        margin: 2rem 0;
+        padding: 2rem;
+        background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(37,99,235,0.02));
+        border-radius: 16px;
+        position: relative;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      .avatar-container {
+        width: 240px;
+        height: 360px;
+        margin: 2rem auto;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(45deg, rgba(37,99,235,0.1), rgba(37,99,235,0.05));
+        border-radius: 20px;
+        box-shadow: inset 0 4px 20px rgba(37,99,235,0.1);
+      }
+      
+      /* Enhanced Character System */
+      .character {
+        position: relative;
+        width: 150px;
+        height: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .head {
+        position: relative;
+        width: 80px;
+        height: 90px;
+        background: linear-gradient(145deg, #ffd4a3, #e7b882);
+        border-radius: 40px 40px 35px 35px;
+        margin-bottom: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+      
+      .hair {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 35px;
+        background: linear-gradient(145deg, #4a3728, #2c1810);
+        border-radius: 40px 40px 15px 15px;
+      }
+      
+      .eyes {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 12px;
+      }
+      
+      .eye {
+        width: 8px;
+        height: 8px;
+        background: #2c1810;
+        border-radius: 50%;
+      }
+      
+      .mouth {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 8px;
+        background: #d4a574;
+        border-radius: 0 0 20px 20px;
+      }
+      
+      .body {
+        position: relative;
+        width: 100px;
+        height: 120px;
+        background: linear-gradient(145deg, #e7d7c1, #d4c4a8);
+        border-radius: 50px 50px 30px 30px;
+        margin-bottom: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+      }
+      
+      .legs {
+        position: relative;
+        width: 80px;
+        height: 90px;
+        display: flex;
+        justify-content: space-between;
+      }
+      
+      .leg {
+        width: 32px;
+        height: 90px;
+        background: linear-gradient(145deg, #e7d7c1, #d4c4a8);
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      }
+      
+      /* Enhanced Clothing System */
+      .clothing-layer {
+        position: absolute;
+        pointer-events: none;
+        opacity: 0;
+        transition: all 0.5s ease;
+        z-index: 10;
+      }
+      
+      .clothing-layer.visible {
+        opacity: 1;
+        animation: clothingAppear 0.6s ease-out;
+      }
+      
+      @keyframes clothingAppear {
+        0% {
+          opacity: 0;
+          transform: scale(0.8) translateY(10px);
+        }
+        70% {
+          transform: scale(1.05) translateY(-2px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      
+      /* Shirt Layer */
+      .shirt-layer {
+        top: 125px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 85px;
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+        border-radius: 45px 45px 35px 35px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 15px;
+      }
+      
+      .shirt-emoji {
+        font-size: 28px;
+        opacity: 0.8;
+      }
+      
+      /* Jacket Layer */
+      .jacket-layer {
+        top: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95px;
+        height: 95px;
+        background: linear-gradient(145deg, #1e293b, #0f172a);
+        border-radius: 50px 50px 35px 35px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 20px;
+      }
+      
+      .jacket-emoji {
+        font-size: 32px;
+        opacity: 0.9;
+      }
+      
+      /* Pants Layer */
+      .pants-layer {
+        top: 195px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px;
+        height: 80px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 3px;
+      }
+      
+      .pants-emoji {
+        font-size: 36px;
+        opacity: 0.9;
+      }
+      
+      /* Tie Layer */
+      .tie-layer {
+        top: 150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 40px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 8px;
+      }
+      
+      .tie-emoji {
+        font-size: 24px;
+        opacity: 0.9;
+      }
+      
+      /* Socks Layer */
+      .socks-layer {
+        top: 275px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 85px;
+        height: 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-top: 5px;
+      }
+      
+      .sock-emoji {
+        font-size: 16px;
+        opacity: 0.8;
+      }
+      
+      /* Shoes Layer */
+      .shoes-layer {
+        top: 295px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90px;
+        height: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding-top: 8px;
+      }
+      
+      .shoe-emoji {
+        font-size: 22px;
+        opacity: 0.9;
+      }
+      
+      .purchased {
+        background: linear-gradient(135deg, rgba(22,163,74,0.1), rgba(22,163,74,0.05)) !important;
+        border-color: rgba(22,163,74,0.2) !important;
+      }
+      .purchased .item-price {
+        color: var(--success);
+      }
+      
+      .upgrades-section {
+        margin: 2rem 0;
+        padding: 2rem;
+        background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(37,99,235,0.02));
+        border-radius: 16px;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      .upgrades-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+      }
+      .upgrade-item {
+        background: var(--card);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+        cursor: pointer;
+        transition: all 0.3s;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .upgrade-item:hover:not(.locked) {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(37,99,235,0.15);
+        background: linear-gradient(135deg, rgba(37,99,235,0.08), rgba(37,99,235,0.03));
+      }
+      .upgrade-item.locked {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .upgrade-icon {
+        font-size: 2rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .upgrade-multiplier {
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      .upgrade-price {
+        font-size: 0.9rem;
+        color: var(--text);
+        opacity: 0.8;
+      }
+      .stats-section {
+        display: flex;
+        justify-content: center;
+        gap: 3rem;
+        margin: 2rem 0;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(37,99,235,0.02));
+        border-radius: 12px;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      .stat-item {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        font-weight: 500;
+      }
+      .stat-item span:last-child {
+        font-weight: 700;
+        color: var(--accent);
+        font-size: 1.1rem;
+      }
+      .pop {
+        position: absolute;
+        animation: popAnimation 0.8s ease-out forwards;
+        color: var(--accent);
+        font-weight: bold;
+        pointer-events: none;
+        font-size: 1.2rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      }
+      @keyframes popAnimation {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(-30px) scale(1.2);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-60px) scale(0.8);
+          opacity: 0;
+        }
+      }
+      
+      .outfit-status {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: rgba(37,99,235,0.05);
+        border-radius: 8px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      
+      .progress-bar {
+        width: 100%;
+        height: 8px;
+        background: rgba(37,99,235,0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin: 1rem 0;
+      }
+      
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #2563eb, #1d4ed8);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+      </nav>
+      
+      <div class="game-area">
+        <h1>🏢 Business Suit Clicker - Enhanced</h1>
+        <p>Click to earn money and build your professional wardrobe! Every purchase makes you look more sophisticated.</p>
+        
+        <div class="money-display">$<span id="money">0</span></div>
+        
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+        
+        <div class="click-area" id="clickArea">💼</div>
+        
+        <div class="outfit-preview">
+          <h2>👔 Your Professional Look</h2>
+          <div class="avatar-container">
+            <div class="character">
+              <div class="head">
+                <div class="hair"></div>
+                <div class="eyes">
+                  <div class="eye"></div>
+                  <div class="eye"></div>
+                </div>
+                <div class="mouth"></div>
+              </div>
+              <div class="body"></div>
+              <div class="legs">
+                <div class="leg"></div>
+                <div class="leg"></div>
+              </div>
+            </div>
+            
+            <!-- Clothing Layers -->
+            <div id="shirt" class="clothing-layer shirt-layer">
+              <span class="shirt-emoji">👔</span>
+            </div>
+            <div id="jacket" class="clothing-layer jacket-layer">
+              <span class="jacket-emoji">🧥</span>
+            </div>
+            <div id="pants" class="clothing-layer pants-layer">
+              <span class="pants-emoji">👖</span>
+            </div>
+            <div id="tie" class="clothing-layer tie-layer">
+              <span class="tie-emoji">👔</span>
+            </div>
+            <div id="socks" class="clothing-layer socks-layer">
+              <span class="sock-emoji">🧦</span>
+              <span class="sock-emoji">🧦</span>
+            </div>
+            <div id="shoes" class="clothing-layer shoes-layer">
+              <span class="shoe-emoji">👞</span>
+              <span class="shoe-emoji">👞</span>
+            </div>
+          </div>
+          <div class="outfit-status" id="outfitStatus">No items yet... Start clicking to build your professional wardrobe!</div>
+        </div>
+        
+        <div class="upgrades-section">
+          <h2>⚡ Click Power Upgrades</h2>
+          <div class="upgrades-grid" id="upgrades">
+            <!-- Upgrades will be added here by JavaScript -->
+          </div>
+        </div>
+
+        <div class="stats-section">
+          <div class="stat-item">
+            <span>Click Power:</span>
+            <span id="clickPower">1x</span>
+          </div>
+          <div class="stat-item">
+            <span>Total Clicks:</span>
+            <span id="totalClicks">0</span>
+          </div>
+          <div class="stat-item">
+            <span>Items Owned:</span>
+            <span id="itemsOwned">0/6</span>
+          </div>
+        </div>
+
+        <div class="shop-grid" id="shop">
+          <!-- Shop items will be added here by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const items = [
+        { 
+          id: 'socks', 
+          name: 'Premium Business Socks', 
+          price: 10, 
+          emoji: '🧦',
+          description: 'Silk-blend socks for ultimate comfort'
+        },
+        { 
+          id: 'shoes', 
+          name: 'Italian Leather Shoes', 
+          price: 100, 
+          emoji: '👞',
+          description: 'Handcrafted dress shoes that scream success'
+        },
+        { 
+          id: 'pants', 
+          name: 'Tailored Suit Pants', 
+          price: 1000, 
+          emoji: '👖',
+          description: 'Perfectly fitted wool blend trousers'
+        },
+        { 
+          id: 'shirt', 
+          name: 'Egyptian Cotton Shirt', 
+          price: 10000, 
+          emoji: '👔',
+          description: 'Crisp, wrinkle-free dress shirt'
+        },
+        { 
+          id: 'jacket', 
+          name: 'Italian Wool Jacket', 
+          price: 100000, 
+          emoji: '🧥',
+          description: 'Luxurious bespoke suit jacket'
+        },
+        { 
+          id: 'tie', 
+          name: 'Silk Designer Tie', 
+          price: 1000000, 
+          emoji: '👔',
+          description: 'Hand-knotted silk tie from Milan'
+        }
+      ];
+
+      const upgrades = [
+        { id: 'upgrade2x', name: 'Double Click', multiplier: 2, price: 50, emoji: '✌️' },
+        { id: 'upgrade5x', name: 'Power Click', multiplier: 5, price: 250, emoji: '✋' },
+        { id: 'upgrade10x', name: 'Super Click', multiplier: 10, price: 1000, emoji: '💪' },
+        { id: 'upgrade25x', name: 'Mega Click', multiplier: 25, price: 5000, emoji: '⚡' },
+        { id: 'upgrade50x', name: 'Ultra Click', multiplier: 50, price: 25000, emoji: '🌟' },
+        { id: 'upgrade100x', name: 'Ultimate Click', multiplier: 100, price: 100000, emoji: '💎' }
+      ];
+
+      let money = 0;
+      let clickPower = 1;
+      let totalClicks = 0;
+      const purchased = new Set();
+      const purchasedUpgrades = new Set();
+      
+      function updateMoney(amount) {
+        money += amount;
+        document.getElementById('money').textContent = money.toLocaleString();
+        updateProgressBar();
+        updateShop();
+        updateUpgrades();
+        updateStats();
+      }
+
+      function updateClickPower() {
+        document.getElementById('clickPower').textContent = clickPower + 'x';
+      }
+
+      function updateTotalClicks() {
+        document.getElementById('totalClicks').textContent = totalClicks.toLocaleString();
+      }
+
+      function updateStats() {
+        document.getElementById('itemsOwned').textContent = `${purchased.size}/6`;
+      }
+
+      function updateProgressBar() {
+        const nextItem = items.find(item => !purchased.has(item.name));
+        if (nextItem) {
+          const progress = Math.min((money / nextItem.price) * 100, 100);
+          document.getElementById('progressBar').style.width = progress + '%';
+        } else {
+          document.getElementById('progressBar').style.width = '100%';
+        }
+      }
+
+      function createPopup(x, y, amount) {
+        const popup = document.createElement('div');
+        popup.className = 'pop';
+        popup.textContent = '+$' + amount.toLocaleString();
+        popup.style.left = x + 'px';
+        popup.style.top = y + 'px';
+        document.body.appendChild(popup);
+        
+        // Add random color variation
+        const colors = ['#2563eb', '#16a34a', '#dc2626', '#ea580c'];
+        popup.style.color = colors[Math.floor(Math.random() * colors.length)];
+        
+        setTimeout(() => popup.remove(), 800);
+      }
+
+      function handleClick(event) {
+        totalClicks++;
+        updateMoney(clickPower);
+        createPopup(event.pageX - 10, event.pageY - 20, clickPower);
+        updateTotalClicks();
+        
+        // Add click effect
+        const clickArea = document.getElementById('clickArea');
+        clickArea.style.transform = 'scale(0.95)';
+        setTimeout(() => {
+          clickArea.style.transform = '';
+        }, 100);
+      }
+
+      function updateAvatar(itemId) {
+        const itemElement = document.getElementById(itemId);
+        if (itemElement) {
+          itemElement.classList.add('visible');
+          
+          // Add celebration effect for special items
+          if (itemId === 'tie' || itemId === 'jacket') {
+            itemElement.style.animation = 'clothingAppear 0.6s ease-out, sparkle 1s ease-out 0.6s';
+          }
+        }
+      }
+
+      function updateOutfitStatus() {
+        const status = document.getElementById('outfitStatus');
+        if (purchased.size === 0) {
+          status.textContent = 'No items yet... Start clicking to build your professional wardrobe!';
+        } else if (purchased.size === items.length) {
+          status.textContent = '🎉 Congratulations! You\'re now the most well-dressed professional in town!';
+        } else {
+          const itemsOwned = Array.from(purchased);
+          status.textContent = `Looking sharp! Wearing: ${itemsOwned.join(', ')}`;
+        }
+      }
+
+      function createShop() {
+        const shop = document.getElementById('shop');
+        items.forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'shop-item';
+          div.innerHTML = `
+            <span class="item-emoji">${item.emoji}</span>
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">$${item.price.toLocaleString()}</div>
+            <div style="font-size: 0.8rem; opacity: 0.7; margin-top: 0.5rem;">${item.description}</div>
+          `;
+          div.onclick = () => {
+            if (money >= item.price && !purchased.has(item.name)) {
+              updateMoney(-item.price);
+              purchased.add(item.name);
+              div.classList.add('purchased');
+              updateOutfitStatus();
+              updateAvatar(item.id);
+              updateStats();
+              updateProgressBar();
+              
+              // Add purchase celebration
+              createPurchaseCelebration(div);
+            }
+          };
+          shop.appendChild(div);
+        });
+      }
+
+      function createPurchaseCelebration(element) {
+        // Add sparkles effect
+        const sparkles = ['✨', '⭐', '💫', '🌟'];
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const sparkle = document.createElement('div');
+            sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+            sparkle.style.position = 'absolute';
+            sparkle.style.fontSize = '20px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.left = (element.offsetLeft + Math.random() * 100) + 'px';
+            sparkle.style.top = (element.offsetTop + Math.random() * 50) + 'px';
+            sparkle.style.animation = 'sparkleFloat 1.5s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1500);
+          }, i * 100);
+        }
+      }
+
+      function updateShop() {
+        const shopItems = document.querySelectorAll('.shop-item');
+        shopItems.forEach((div, index) => {
+          const item = items[index];
+          if (money >= item.price && !purchased.has(item.name)) {
+            div.classList.remove('locked');
+          } else if (purchased.has(item.name)) {
+            div.classList.add('purchased');
+          } else {
+            div.classList.add('locked');
+          }
+        });
+      }
+
+      function createUpgradeShop() {
+        const upgradesContainer = document.getElementById('upgrades');
+        upgrades.forEach(upgrade => {
+          const div = document.createElement('div');
+          div.className = 'upgrade-item';
+          div.innerHTML = `
+            <span class="upgrade-icon">${upgrade.emoji}</span>
+            <div class="upgrade-multiplier">${upgrade.multiplier}x</div>
+            <div class="upgrade-price">$${upgrade.price.toLocaleString()}</div>
+          `;
+          div.onclick = () => {
+            if (money >= upgrade.price && !purchasedUpgrades.has(upgrade.id)) {
+              updateMoney(-upgrade.price);
+              purchasedUpgrades.add(upgrade.id);
+              clickPower = upgrade.multiplier;
+              div.classList.add('purchased');
+              updateClickPower();
+              
+              // Add purchase effect
+              div.style.transform = 'scale(1.1)';
+              div.style.background = 'linear-gradient(135deg, rgba(22,163,74,0.1), rgba(22,163,74,0.05))';
+              setTimeout(() => {
+                div.style.transform = 'scale(1)';
+              }, 200);
+            }
+          };
+          upgradesContainer.appendChild(div);
+        });
+      }
+
+      function updateUpgrades() {
+        const upgradeItems = document.querySelectorAll('.upgrade-item');
+        upgradeItems.forEach((div, index) => {
+          const upgrade = upgrades[index];
+          if (money >= upgrade.price) {
+            div.classList.remove('locked');
+          } else {
+            div.classList.add('locked');
+          }
+        });
+      }
+
+      // Initialize the game
+      document.getElementById('clickArea').onclick = handleClick;
+      createShop();
+      createUpgradeShop();
+      updateShop();
+      updateUpgrades();
+      updateClickPower();
+      updateTotalClicks();
+      updateStats();
+      updateProgressBar();
+
+      // Add sparkle animation CSS
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes sparkleFloat {
+          0% {
+            transform: translateY(0) scale(0);
+            opacity: 1;
+          }
+          50% {
+            transform: translateY(-20px) scale(1);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(-40px) scale(0);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>

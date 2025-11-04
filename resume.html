@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume</title>
+    <style>
+      :root{
+        --bg1: #ffffff;
+        --bg2: #f8fafc;
+        --accent: #2563eb;
+        --text: #1e293b;
+        --card: #ffffff;
+      }
+      html,body{
+        height:100%;
+        margin:0;
+        font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      }
+      body{
+        background:
+          linear-gradient(135deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(225deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(315deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(135deg,var(--bg1),var(--bg2));
+        background-size: 80px 80px;
+        color:var(--text);
+        padding: 2rem;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .nav {
+        margin-bottom: 2rem;
+      }
+      .nav a {
+        color: var(--accent);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.5rem 1rem;
+        background: rgba(37,99,235,0.04);
+        border: 1px solid rgba(37,99,235,0.1);
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .nav a:hover {
+        background: rgba(37,99,235,0.08);
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      }
+      h1 {
+        color: var(--text);
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        font-weight: 600;
+      }
+      .content-card {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        border: 1px solid rgba(37,99,235,0.1);
+        margin-top: 1rem;
+      }
+      p {
+        color: var(--text);
+        line-height: 1.6;
+        margin: 1rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+      </nav>
+      
+      <h1>Resume</h1>
+      
+      <div class="content-card">
+        <p>Resume content coming soon...</p>
+      </div>
+    </div>
+  </body>
+</html>

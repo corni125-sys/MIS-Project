@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Business Profile</title>
+    <style>
+      :root{
+        --bg1: #ffffff;
+        --bg2: #f8fafc;
+        --accent: #2563eb;
+        --text: #1e293b;
+        --card: #ffffff;
+      }
+      html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+      body{
+        background:
+          linear-gradient(135deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(225deg, rgba(37,99,235,0.03) 25%, transparent 25%) -40px 0,
+          linear-gradient(315deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(45deg, rgba(37,99,235,0.03) 25%, transparent 25%),
+          linear-gradient(135deg,var(--bg1),var(--bg2));
+        background-size: 80px 80px;
+        color:var(--text);
+        padding: 2rem;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .profile-card {
+        background: var(--card);
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        margin-bottom: 2rem;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      .nav {
+        margin-bottom: 2rem;
+      }
+      .nav a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      h1, h2 {
+        color: #fff;
+        margin-top: 0;
+      }
+      .contact-info {
+        background: rgba(37,99,235,0.05);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-top: 1rem;
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      .skills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+      }
+      .skill-tag {
+        background: rgba(37,99,235,0.08);
+        padding: 0.25rem 0.75rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        color: var(--accent);
+        border: 1px solid rgba(37,99,235,0.1);
+      }
+      h1 {
+        color: var(--text);
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      h2 {
+        color: var(--text);
+        font-size: 1.75rem;
+        margin: 2rem 0 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid rgba(37,99,235,0.1);
+      }
+      h3 {
+        color: var(--accent);
+        margin: 1.5rem 0 0.5rem;
+        font-size: 1.25rem;
+      }
+      ul {
+        margin: 0.5rem 0 1.5rem;
+        padding-left: 1.5rem;
+      }
+      li {
+        margin: 0.5rem 0;
+        color: var(--text);
+      }
+      .profile-card h3 {
+        margin-top: 0;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+        transition: all 0.2s;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      p {
+        color: var(--text);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <nav class="nav">
+        <a href="index.html">← Back to Home</a>
+      </nav>
+      
+      <div class="profile-card">
+        <h1>Matthew Corniea</h1>
+        <p>Second-year Accounting student at the University of Minnesota Duluth, originally from St. Paul, MN.</p>
+        
+        <h2>Education</h2>
+        <p>Currently pursuing my degree in Accounting at UMD. I chose UMD for its excellent business program and ideal location. The campus design, with its unique indoor/outdoor navigation options, and the proximity to Lake Superior make it the perfect place for both academic and personal growth.</p>
+
+        <h2>Hobbies & Interests</h2>
+        
+        <h3>Intramural Sports</h3>
+        <div class="skills">
+          <span class="skill-tag">Volleyball</span>
+          <span class="skill-tag">Flag Football</span>
+          <span class="skill-tag">Basketball</span>
+        </div>
+        <p>Active participant in UMD's RSOP program:</p>
+        <ul>
+          <li>Part of an undefeated 7v7 Flag Football team</li>
+          <li>Volleyball team member (5-player squad)</li>
+          <li>Learning basketball through intramural play</li>
+        </ul>
+
+        <h3>Outdoor Adventures</h3>
+        <div class="skills">
+          <span class="skill-tag">Hiking</span>
+          <span class="skill-tag">Road Trips</span>
+          <span class="skill-tag">Backpacking</span>
+        </div>
+        <p>Passionate about exploring the outdoors:</p>
+        <ul>
+          <li>Favorite hiking spot: Bean Bear Lake (Northern MN)</li>
+          <li>Notable adventure: Glacier National Park, Montana</li>
+          <li>Experience with multi-week road trips across multiple states</li>
+        </ul>
+
+        <h2>Career Interests</h2>
+        <div class="profile-card" style="background: rgba(96,165,250,0.08); margin-top: 1rem;">
+          <h3>Schlenner Wenner & Co.</h3>
+          <p><strong>Location:</strong> 114 W. 3rd St. Monticello, MN 55362<br>
+          <strong>Contact:</strong> (673) 295-5070<br>
+          <strong>Website:</strong> <a href="https://www.swco.cpa/" target="_blank" style="color: var(--accent);">www.swco.cpa</a></p>
+          <p>Interested in this firm for their positive company culture and strong track record of retaining interns as full-time employees.</p>
+        </div>
+
+        <!-- Placeholder for future media content -->
+        <div style="margin-top: 2rem; text-align: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 8px;">
+          <p style="margin: 0;">📸 Photo gallery coming soon</p>
+        </div>
+        
+        <div class="contact-info">
+          <h2>Location</h2>
+          <p>Based in Duluth, MN<br>
+          Originally from St. Paul, MN</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
